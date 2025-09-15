@@ -1,0 +1,46 @@
+[project]
+name = "carlamcp"
+version = "0.1.1"
+description = "A MCP Server for carla"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastmcp>=2.11.3",
+    "loguru>=0.7.3",
+    "python-pptx>=1.0.2",
+    "carla==0.9.15",
+]
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "black",
+    "isort",
+    "mypy",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["carla_mcp"]
+
+[tool.uv.workspace]
+members = [
+    ".",
+    ".",
+]
+
+[tool.uv.sources]
+carlamcp = { workspace = true }
+
+
+[project.scripts]
+carla_mcp = "carla_mcp.__main__:main"
+
+[build-system]
+requires = ["hatchling", "tomli"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "carlamcp",
+    "mcp[cli]>=1.13.1",
+]
